@@ -106,6 +106,205 @@ static constexpr const char* kDiscworldQuotes[] = {
 };
 static constexpr int kQuoteCount = 15;
 
+// ── Godzilla background animation ────────────────────────────────────────────
+// 4 frames: neutral → jaw drop → full ROAR → atomic breath (~2.5 fps cycle)
+// 44 rows × ~72 chars. Detailed: dorsal fill, scale texture, eyes, teeth, legs.
+static const std::vector<std::string> kGZFrames[4] = {
+    { // Frame 0 — neutral stance
+        R"gz(                    /\   /\   /\   /\   /\           )gz",
+        R"gz(                   /##\ /##\ /##\ /##\ /##\          )gz",
+        R"gz(             _____/####/####\/####/####\####\____     )gz",
+        R"gz(            /  .#.\/####/####\/####/####\/ .#. \     )gz",
+        R"gz(           /   :##:                         :##:  \   )gz",
+        R"gz(          /    :##:   .-----.   .-----.    :##:    \  )gz",
+        R"gz(         /     :##:  / /--\ \   / /--\ \  :##:     \ )gz",
+        R"gz(        /      :##: | ( @@ ) | | ( @@ ) | :##:      \)gz",
+        R"gz(        |      :##: |  \__/  | |  \__/  | :##:      |)gz",
+        R"gz(        |      :##:  \ '---' /   \ '---' / :##:     |)gz",
+        R"gz(        |      :##:   '-----'     '-----'  :##:     |)gz",
+        R"gz(        |      :##:       \   __   /       :##:     |)gz",
+        R"gz(        |      :##:     .__\_/  \_/__.     :##:     |)gz",
+        R"gz(        |      .###.   /  . . . . . . \  .###.      |)gz",
+        R"gz(        |            ./  . . . . . . . \.            |)gz",
+        R"gz(        |             \ ^ ^ ^ ^ ^ ^ ^ ^ /            |)gz",
+        R"gz(        |              |                |             |)gz",
+        R"gz(        |              |. . . . . . . . |             |)gz",
+        R"gz(        |               \______________/              |)gz",
+        R"gz(         \                                           / )gz",
+        R"gz(          \_________________________________________/  )gz",
+        R"gz(                 |                       |             )gz",
+        R"gz(                /|      .:.:.:.:.:       |\            )gz",
+        R"gz(               / |   :##################: | \          )gz",
+        R"gz(              /  |  :####################: |  \         )gz",
+        R"gz(    /\        / _| :#######################|_  \    /\ )gz",
+        R"gz(   /##\      /  / |:######################:| \  \  /##\)gz",
+        R"gz(  /####\    /  |  |:######################:|  |  \/####\)gz",
+        R"gz( /######\  /   |  |:######################:|  |   \######\)gz",
+        R"gz(|########\/    |  |:######################:|  |   /########|)gz",
+        R"gz(|########|     |  |:######################:|  |  |#########|)gz",
+        R"gz( \######/      \ _|:######################:|_ /   \#######/ )gz",
+        R"gz(  \####/         |:######################: |        \####/  )gz",
+        R"gz(   \##/          |:###################:    |         \##/   )gz",
+        R"gz(                /| :###############:        |\               )gz",
+        R"gz(               / | :#############:          | \              )gz",
+        R"gz(              /  |_:###########:             |_\             )gz",
+        R"gz(             /   | :########:    /\      /\  | \             )gz",
+        R"gz(            /   _|/ :######:    /##\    /##\ |\ \_           )gz",
+        R"gz(           /  _/   |:####:     |####|  |####||  \_ \         )gz",
+        R"gz(          / _/     |:###: /\   |####|  |####| /\  \_ \       )gz",
+        R"gz(         /_/       |####\/##\  |####|  |####|/##\/  \_\      )gz",
+        R"gz(                   |####/####\_|####|  |####|_/####\####|     )gz",
+        R"gz(                   \####\########\/      \/########/####/     )gz",
+        R"gz(                    \##############/      \##############/    )gz",
+        R"gz(                                                      ~~~~>   )gz",
+    },
+    { // Frame 1 — jaw dropping
+        R"gz(                    /\   /\   /\   /\   /\           )gz",
+        R"gz(                   /##\ /##\ /##\ /##\ /##\          )gz",
+        R"gz(             _____/####/####\/####/####\####\____     )gz",
+        R"gz(            /  .#.\/####/####\/####/####\/ .#. \     )gz",
+        R"gz(           /   :##:                         :##:  \   )gz",
+        R"gz(          /    :##:   .-----.   .-----.    :##:    \  )gz",
+        R"gz(         /     :##:  / /--\ \   / /--\ \  :##:     \ )gz",
+        R"gz(        /      :##: | ( @@ ) | | ( @@ ) | :##:      \)gz",
+        R"gz(        |      :##: |  \__/  | |  \__/  | :##:      |)gz",
+        R"gz(        |      :##:  \ '---' /   \ '---' / :##:     |)gz",
+        R"gz(        |      :##:   '-----'     '-----'  :##:     |)gz",
+        R"gz(        |      :##:       \   __   /       :##:     |)gz",
+        R"gz(        |      :##:     .__\_/  \_/__.     :##:     |)gz",
+        R"gz(        |      .###.   /  ^ ^ ^ ^ ^ ^ \  .###.      |)gz",
+        R"gz(        |            ./  ^ ^ ^ ^ ^ ^ ^ \.            |)gz",
+        R"gz(        |             | ^ ^ ^ ^ ^ ^ ^ ^  |           |)gz",
+        R"gz(        |              | _ _ _ _ _ _ _ _ |           |)gz",
+        R"gz(        |              | v v v v v v v v |           |)gz",
+        R"gz(        |               \______________/              |)gz",
+        R"gz(         \                                           / )gz",
+        R"gz(          \_________________________________________/  )gz",
+        R"gz(                 |                       |             )gz",
+        R"gz(                /|      .:.:.:.:.:       |\            )gz",
+        R"gz(               / |   :##################: | \          )gz",
+        R"gz(              /  |  :####################: |  \         )gz",
+        R"gz(    /\        / _| :#######################|_  \    /\ )gz",
+        R"gz(   /##\      /  / |:######################:| \  \  /##\)gz",
+        R"gz(  /####\    /  |  |:######################:|  |  \/####\)gz",
+        R"gz( /######\  /   |  |:######################:|  |   \######\)gz",
+        R"gz(|########\/    |  |:######################:|  |   /########|)gz",
+        R"gz(|########|     |  |:######################:|  |  |#########|)gz",
+        R"gz( \######/      \ _|:######################:|_ /   \#######/ )gz",
+        R"gz(  \####/         |:######################: |        \####/  )gz",
+        R"gz(   \##/          |:###################:    |         \##/   )gz",
+        R"gz(                /| :###############:        |\               )gz",
+        R"gz(               / | :#############:          | \              )gz",
+        R"gz(              /  |_:###########:             |_\             )gz",
+        R"gz(             /   | :########:    /\      /\  | \             )gz",
+        R"gz(            /   _|/ :######:    /##\    /##\ |\ \_           )gz",
+        R"gz(           /  _/   |:####:     |####|  |####||  \_ \         )gz",
+        R"gz(          / _/     |:###: /\   |####|  |####| /\  \_ \       )gz",
+        R"gz(         /_/       |####\/##\  |####|  |####|/##\/  \_\      )gz",
+        R"gz(                   |####/####\_|####|  |####|_/####\####|     )gz",
+        R"gz(                   \####\########\/      \/########/####/     )gz",
+        R"gz(                    \##############/      \##############/    )gz",
+        R"gz(                                                      ~~~~>   )gz",
+    },
+    { // Frame 2 — ROAR (mouth wide open)
+        R"gz(                    /\   /\   /\   /\   /\           )gz",
+        R"gz(                   /##\ /##\ /##\ /##\ /##\          )gz",
+        R"gz(             _____/####/####\/####/####\####\____     )gz",
+        R"gz(            /  .#.\/####/####\/####/####\/ .#. \     )gz",
+        R"gz(           /   :##:                         :##:  \   )gz",
+        R"gz(          /    :##:   .-----.   .-----.    :##:    \  )gz",
+        R"gz(         /     :##:  / /==\ \   / /==\ \  :##:     \ )gz",
+        R"gz(        /      :##: | ( !! ) | | ( !! ) | :##:      \)gz",
+        R"gz(        |      :##: |  \!!/  | |  \!!/  | :##:      |)gz",
+        R"gz(        |      :##:  \ '---' /   \ '---' / :##:     |)gz",
+        R"gz(        |      :##:   '-----'     '-----'  :##:     |)gz",
+        R"gz(        |      :##:       \   __   /       :##:     |)gz",
+        R"gz(        |      :##:     .__\_/  \_/__.     :##:     |)gz",
+        R"gz(        |      .###.   /                \  .###.    |)gz",
+        R"gz(        |            ./  ^ ^ ^ ^ ^ ^ ^ ^ \.         |)gz",
+        R"gz(        |             | ^ ^ ^ ^ ^ ^ ^ ^ ^ |         |)gz",
+        R"gz(        |              |                   |          |)gz",
+        R"gz(        |              | v v v v v v v v v |          |)gz",
+        R"gz(        |               \__________________/          |)gz",
+        R"gz(         \                                           / )gz",
+        R"gz(          \_________________________________________/  )gz",
+        R"gz(                 |                       |             )gz",
+        R"gz(                /|      .:.:.:.:.:       |\            )gz",
+        R"gz(               / |   :##################: | \          )gz",
+        R"gz(              /  |  :####################: |  \         )gz",
+        R"gz(    /\        / _| :#######################|_  \    /\ )gz",
+        R"gz(   /##\      /  / |:######################:| \  \  /##\)gz",
+        R"gz(  /####\    /  |  |:######################:|  |  \/####\)gz",
+        R"gz( /######\  /   |  |:######################:|  |   \######\)gz",
+        R"gz(|########\/    |  |:######################:|  |   /########|)gz",
+        R"gz(|########|     |  |:######################:|  |  |#########|)gz",
+        R"gz( \######/      \ _|:######################:|_ /   \#######/ )gz",
+        R"gz(  \####/         |:######################: |        \####/  )gz",
+        R"gz(   \##/          |:###################:    |         \##/   )gz",
+        R"gz(                /| :###############:        |\               )gz",
+        R"gz(               / | :#############:          | \              )gz",
+        R"gz(              /  |_:###########:             |_\             )gz",
+        R"gz(             /   | :########:    /\      /\  | \             )gz",
+        R"gz(            /   _|/ :######:    /##\    /##\ |\ \_           )gz",
+        R"gz(           /  _/   |:####:     |####|  |####||  \_ \         )gz",
+        R"gz(          / _/     |:###: /\   |####|  |####| /\  \_ \       )gz",
+        R"gz(         /_/       |####\/##\  |####|  |####|/##\/  \_\      )gz",
+        R"gz(                   |####/####\_|####|  |####|_/####\####|     )gz",
+        R"gz(                   \####\########\/      \/########/####/     )gz",
+        R"gz(                    \##############/      \##############/    )gz",
+        R"gz(                                                      ~~~~>   )gz",
+    },
+    { // Frame 3 — atomic breath
+        R"gz(                    /\   /\   /\   /\   /\           )gz",
+        R"gz(                   /##\ /##\ /##\ /##\ /##\          )gz",
+        R"gz(             _____/####/####\/####/####\####\____     )gz",
+        R"gz(            /  .#.\/####/####\/####/####\/ .#. \     )gz",
+        R"gz(           /   :##:                         :##:  \   )gz",
+        R"gz(          /    :##:   .-----.   .-----.    :##:    \  )gz",
+        R"gz(         /     :##:  / /==\ \   / /==\ \  :##:     \ )gz",
+        R"gz(        /      :##: | ( !! ) | | ( !! ) | :##:      \)gz",
+        R"gz(        |      :##: |  \!!/  | |  \!!/  | :##:      |)gz",
+        R"gz(        |      :##:  \ '---' /   \ '---' / :##:     |)gz",
+        R"gz(        |      :##:   '-----'     '-----'  :##:     |)gz",
+        R"gz(        |      :##:       \   __   /       :##:     |)gz",
+        R"gz(        |      :##:     .__\_/  \_/__.     :##:     |)gz",
+        R"gz(        |      .###.   /                \  .###.    |)gz",
+        R"gz(        |            ./  ^ ^ ^ ^ ^ ^ ^ ^ \.         |)gz",
+        R"gz(        |             | ^ ^ ^ ^ ^ ^ ^ ^ ^ |         |)gz",
+        R"gz(        |              |==================>>>==>      )gz",
+        R"gz(        |              | v v v v v v v v v |          |)gz",
+        R"gz(        |               \__________________/          |)gz",
+        R"gz(         \                                           / )gz",
+        R"gz(          \_________________________________________/  )gz",
+        R"gz(                 |                       |             )gz",
+        R"gz(                /|      .:.:.:.:.:       |\            )gz",
+        R"gz(               / |   :##################: | \          )gz",
+        R"gz(              /  |  :####################: |  \         )gz",
+        R"gz(    /\        / _| :#######################|_  \    /\ )gz",
+        R"gz(   /##\      /  / |:######################:| \  \  /##\)gz",
+        R"gz(  /####\    /  |  |:######################:|  |  \/####\)gz",
+        R"gz( /######\  /   |  |:######################:|  |   \######\)gz",
+        R"gz(|########\/    |  |:######################:|  |   /########|)gz",
+        R"gz(|########|     |  |:######################:|  |  |#########|)gz",
+        R"gz( \######/      \ _|:######################:|_ /   \#######/ )gz",
+        R"gz(  \####/         |:######################: |        \####/  )gz",
+        R"gz(   \##/          |:###################:    |         \##/   )gz",
+        R"gz(                /| :###############:        |\               )gz",
+        R"gz(               / | :#############:          | \              )gz",
+        R"gz(              /  |_:###########:             |_\             )gz",
+        R"gz(             /   | :########:    /\      /\  | \             )gz",
+        R"gz(            /   _|/ :######:    /##\    /##\ |\ \_           )gz",
+        R"gz(           /  _/   |:####:     |####|  |####||  \_ \         )gz",
+        R"gz(          / _/     |:###: /\   |####|  |####| /\  \_ \       )gz",
+        R"gz(         /_/       |####\/##\  |####|  |####|/##\/  \_\      )gz",
+        R"gz(                   |####/####\_|####|  |####|_/####\####|     )gz",
+        R"gz(                   \####\########\/      \/########/####/     )gz",
+        R"gz(                    \##############/      \##############/    )gz",
+        R"gz(                                                      ~~~~>   )gz",
+    },
+};
+static constexpr float kGZFrameTime = 0.40f;  // seconds per frame
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 static std::string current_time_str() {
@@ -218,9 +417,9 @@ public:
                     px.bold      = cell.bold;
                     if (cell.fg != ftxui::Color{}) px.foreground_color = cell.fg;
                     if (cell.bg != ftxui::Color{}) px.background_color = cell.bg;
-                    // CRT scanline band: faint purple tint on even rows
+                    // CRT scanline band: dark green tint on even rows
                     if (row % 2 == 0)
-                        px.background_color = ftxui::Color::RGB(4, 0, 7);
+                        px.background_color = ftxui::Color::RGB(0, 4, 0);
                     continue;
                 }
 
@@ -233,70 +432,43 @@ public:
                         std::string s = encode_utf8((*burn_ch_)[static_cast<size_t>(bidx)]);
                         if (!s.empty()) {
                             float bv = (*burn_)[static_cast<size_t>(bidx)] * crt * 0.55f;
-                            // Octarine purple tint (RGB 204,136,255) at burn brightness
+                            // Hyper-green phosphor burn
                             px.character        = s;
                             px.foreground_color = ftxui::Color::RGB(
-                                static_cast<uint8_t>(std::min(255.0f, 204.0f * bv)),
-                                static_cast<uint8_t>(std::min(255.0f, 136.0f * bv)),
-                                static_cast<uint8_t>(std::min(255.0f, 255.0f * bv)));
+                                0,
+                                static_cast<uint8_t>(std::min(255.0f, 255.0f * bv)),
+                                static_cast<uint8_t>(std::min(255.0f,  40.0f * bv)));
                             continue;
                         }
                     }
                 }
 
-                // ── Digital rain: Discworld rune columns falling ──────────────
+                // ── Godzilla background: dim green silhouette animation ─────────
                 {
-                    float col_speed = 3.0f + hf(static_cast<unsigned>(col)) * 9.0f;
-                    float col_phase = hf(static_cast<unsigned>(col) * 31u + 7u)
-                                      * static_cast<float>(h > 0 ? h : 1);
-                    float head_y    = std::fmod(anim_time_ * col_speed + col_phase,
-                                               static_cast<float>(h > 0 ? h : 1));
-                    float dist      = head_y - static_cast<float>(row);
-                    if (dist < 0.0f) dist += static_cast<float>(h);
-
-                    int ri = static_cast<int>(anim_time_ * 2.5f +
-                                             static_cast<float>(col * 7 + row * 13));
-                    ri = ((ri % kRuneCount) + kRuneCount) % kRuneCount;
-
-                    uint8_t rr = 0, rg = 0, rb = 0;
-                    bool visible = true;
-
-                    if (dist < 1.5f) {
-                        // Head — bright octarine-green (matches border neon)
-                        float b = 0.88f * crt;
-                        rr = static_cast<uint8_t>(std::min(255.0f, 200.0f * b));
-                        rg = static_cast<uint8_t>(std::min(255.0f, 255.0f * b));
-                        rb = static_cast<uint8_t>(std::min(255.0f, 200.0f * b));
-                        px.bold = true;
-                    } else if (dist < 15.0f) {
-                        // Trail — octarine purple fading (RGB 204,136,255)
-                        float fade = 1.0f - (dist - 1.5f) / 13.5f;
-                        float b    = fade * 0.72f * crt;
-                        rr = static_cast<uint8_t>(std::min(255.0f, 204.0f * b));
-                        rg = static_cast<uint8_t>(std::min(255.0f, 136.0f * b));
-                        rb = static_cast<uint8_t>(std::min(255.0f, 255.0f * b));
-                    } else {
-                        // Far static — sparse dim texture (not every cell)
-                        unsigned noise = (static_cast<unsigned>(col) * 1301u +
-                                         static_cast<unsigned>(row) * 4999u +
-                                         static_cast<unsigned>(anim_time_ * 0.7f) * 97u)
-                                        * 2654435761u;
-                        float nf = static_cast<float>(noise % 1000u) / 1000.0f;
-                        if (nf > 0.72f) {
-                            float b = (0.05f + nf * 0.06f) * crt;
-                            rr = static_cast<uint8_t>(std::min(255.0f, 74.0f * b * 3.8f));
-                            rg = static_cast<uint8_t>(std::min(255.0f, 48.0f * b * 3.8f));
-                            rb = static_cast<uint8_t>(std::min(255.0f, 96.0f * b * 3.8f));
-                        } else {
-                            visible = false;
+                    int gz_f  = static_cast<int>(anim_time_ / kGZFrameTime) % 4;
+                    const auto& gzf    = kGZFrames[gz_f];
+                    int gz_nrows = static_cast<int>(gzf.size());
+                    int ro = std::max(0, (h - gz_nrows) / 2);
+                    int co = std::max(0, (w - 72)       / 2);
+                    int gr = row - ro;
+                    int gc = col - co;
+                    if (gr >= 0 && gr < gz_nrows &&
+                        gc >= 0 && gc < static_cast<int>(gzf[gr].size())) {
+                        char gch = gzf[gr][gc];
+                        if (gch != ' ') {
+                            float bv = 0.62f * crt;
+                            px.character = std::string(1, gch);
+                            px.foreground_color = ftxui::Color::RGB(
+                                0,
+                                static_cast<uint8_t>(std::min(255.0f, 255.0f * bv)),
+                                static_cast<uint8_t>(std::min(255.0f,  30.0f * bv)));
+                            continue;
                         }
                     }
-
-                    if (visible) {
-                        px.character        = kRunes[ri];
-                        px.foreground_color = ftxui::Color::RGB(rr, rg, rb);
-                    }
                 }
+
+                // ── Digital rain: kaiju rune columns falling ──────────────────
+                // (removed — background is Godzilla animation only)
             }
         }
 
