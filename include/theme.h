@@ -4,24 +4,23 @@
 
 namespace terry {
 
-// TerryTheme — the octarine magic colour palette.
-// Octarine: the eighth colour of the rainbow, the colour of magic.
-// Only wizards (and cats) can see it. It's a sort of greenish-purple.
+// GodzillaTheme — nuclear kaiju colour palette.
+// Radioactive green + atomic blue breath + nuclear yellow flash.
 struct TerryTheme {
-    ftxui::Color background = ftxui::Color::RGB(10, 0, 16);
-    ftxui::Color text       = ftxui::Color::RGB(200, 255, 200);
-    ftxui::Color highlight  = ftxui::Color::RGB(204, 136, 255);
-    ftxui::Color dim        = ftxui::Color::RGB(74, 48, 96);
-    ftxui::Color error_col  = ftxui::Color::RGB(204, 51, 102);
-    ftxui::Color death      = ftxui::Color::RGB(255, 255, 255);
+    ftxui::Color background = ftxui::Color::RGB(0, 5, 2);
+    ftxui::Color text       = ftxui::Color::RGB(0, 230, 50);   // radioactive green
+    ftxui::Color highlight  = ftxui::Color::RGB(0, 160, 255);  // atomic blue (Godzilla breath)
+    ftxui::Color dim        = ftxui::Color::RGB(0, 40, 12);    // dark green
+    ftxui::Color error_col  = ftxui::Color::RGB(220, 50, 50);
+    ftxui::Color death      = ftxui::Color::RGB(255, 220, 0);  // nuclear yellow (Godzilla moments)
 
-    // Animated border: deep purple → electric green → mid purple, 4-second cycle
+    // Animated border: dark green → nuclear yellow → atomic blue, 4-second cycle
     ftxui::Color BorderColor(float t) const {
         struct RGB { uint8_t r, g, b; };
         static constexpr RGB stops[3] = {
-            {75,  0,   130},  // deep indigo-purple
-            {57,  255, 20},   // electric neon green
-            {155, 77,  202},  // mid octarine-purple
+            {0,   120, 25},   // dark radioactive green
+            {255, 220, 0},    // nuclear yellow
+            {0,   160, 255},  // atomic blue
         };
         float phase = std::fmod(t, 4.0f) / 4.0f * 3.0f;
         if (phase < 0.0f) phase += 3.0f;

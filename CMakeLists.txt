@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(Terry CXX)
+project(Godzilla CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -61,11 +61,11 @@ else()
     list(APPEND SOURCES src/shell_host_posix.cpp)
 endif()
 
-add_executable(Terry ${SOURCES})
+add_executable(Godzilla ${SOURCES})
 
-target_include_directories(Terry PRIVATE include)
+target_include_directories(Godzilla PRIVATE include)
 
-target_link_libraries(Terry PRIVATE
+target_link_libraries(Godzilla PRIVATE
     ftxui::screen
     ftxui::dom
     ftxui::component
@@ -73,16 +73,16 @@ target_link_libraries(Terry PRIVATE
 
 # forkpty lives in libutil on Linux
 if(UNIX)
-    target_link_libraries(Terry PRIVATE util)
+    target_link_libraries(Godzilla PRIVATE util)
 endif()
 
 # WinINet (download) and Shell32 (ShellExecute) for Rincewind command
 if(WIN32)
-    target_link_libraries(Terry PRIVATE wininet shell32)
+    target_link_libraries(Godzilla PRIVATE wininet shell32)
 endif()
 
 # Suppress MSVC noise and prevent Windows macro conflicts
 if(MSVC)
-    target_compile_definitions(Terry PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-    target_compile_options(Terry PRIVATE /utf-8 /W3)
+    target_compile_definitions(Godzilla PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_compile_options(Godzilla PRIVATE /utf-8 /W3)
 endif()

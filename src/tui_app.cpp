@@ -48,24 +48,24 @@ using namespace ftxui;
 
 // Status labels at file scope (avoids MSVC static constexpr array issues)
 static constexpr const char* kLabels[] = {
-    "DEATH AWAITS ALL",
-    "THE DISC TURNS",
-    "MAGIC IS AFOOT",
-    "OOK",
-    "WHERE'S MY LUGGAGE?",
-    "SPACE: THE UNIMAGINATIVE FRONTIER",
-    "MILLION-TO-ONE CHANCES CROP UP NINE TIMES OUT OF TEN",
-    "THE TURTLE MOVES",
-    "NARRATIVIUM DETECTED",
-    "NUNC TEMPORIS FUGIT",
-    "TURTLES ALL THE WAY DOWN",
-    "BEWARE THE WIZZARD",
-    "I ATE'NT DEAD",
-    "THERE'S NO PLACE LIKE ANKH-MORPORK",
-    "THE WIZZARD IS IN",
-    "WORDS IN THE HEART CANNOT BE TAKEN",
-    "KNEEL BEFORE THE NARRATIVE",
-    "RUNNING ON NARRATIVIUM",
+    "KAIJU ALERT: LEVEL 5",
+    "EVACUATE TOKYO",
+    "ATOMIC BREATH IMMINENT",
+    "GOJIRA DETECTED",
+    "KING OF THE MONSTERS",
+    "SEISMIC ACTIVITY DETECTED",
+    "G-FORCE MOBILISING",
+    "PACIFIC RIM COMPROMISED",
+    "MONSTERS ARE REAL",
+    "NATURE ALWAYS WINS",
+    "MOTHRA SIGHTED",
+    "DESTROY ALL MONSTERS",
+    "MECHAGODZILLA ONLINE",
+    "ORIGINS: NUCLEAR TESTING",
+    "WE CALL IT GODZILLA",
+    "ANCIENT GUARDIAN PROTOCOL",
+    "HUMANITY IS NOT APEX PREDATOR",
+    "THE OCEAN IS DEEPER THAN YOU THINK",
 };
 static constexpr int kLabelCount = 18;
 
@@ -78,9 +78,9 @@ struct EventConfig {
 };
 
 static const EventConfig kEventConfig[kEventCount] = {
-    {"OCTARINE STORM",            15.0f,  60.0f, 4.0f},
-    {"NARRATIVIUM SURGE",         20.0f,  65.0f, 2.0f},
-    {"THE LUGGAGE IS DISPLEASED", 12.0f,  50.0f, 6.0f},
+    {"NUCLEAR PULSE",   15.0f,  60.0f, 4.0f},
+    {"ATOMIC BREATH",   20.0f,  65.0f, 2.0f},
+    {"KAIJU RAMPAGE",   12.0f,  50.0f, 6.0f},
 };
 
 // ── Discworld quote ticker ────────────────────────────────────────────────────
@@ -88,21 +88,21 @@ static const EventConfig kEventConfig[kEventCount] = {
 static constexpr float kQuoteSpeed = 22.0f;  // columns per second
 
 static constexpr const char* kDiscworldQuotes[] = {
-    "\"Real stupidity beats artificial intelligence every time.\"",
-    "\"Million-to-one chances crop up nine times out of ten.\"",
-    "\"The truth may be out there, but the lies are inside your head.\"",
-    "\"Five exclamation marks, the sure sign of an insane mind.\"",
-    "\"Fantasy is an exercise bicycle for the mind.\"",
-    "\"I'd rather be a rising ape than a falling angel.\"",
-    "\"It's not worth doing something unless someone, somewhere, would much rather you weren't doing it.\"",
-    "\"Evil begins when you begin to treat people as things.\"",
-    "\"Stories of imagination tend to upset those without one.\"",
-    "\"Coming back to where you started is not the same as never leaving.\"",
-    "\"The Turtle Moves.\"",
-    "\"Wisdom comes from experience. Experience is often a result of lack of wisdom.\"",
-    "\"The pen is mightier than the sword if the sword is very short and the pen is very sharp.\"",
-    "\"Nanny Ogg knew how to start spelling 'banana', but didn't know how you stopped.\"",
-    "\"Personal isn't the same as important.\"",
+    "\"The arrogance of man is thinking nature is in their control.\"",
+    "\"Nature has an order. A power to restore balance.\"",
+    "\"Sometimes a fire needs to be fought with fire.\"",
+    "\"In 1954, we awakened something. We are unable to put it back to sleep.\"",
+    "\"Let them fight.\"",
+    "\"He is not the enemy. We are.\"",
+    "\"The monsters are fighting for us.\"",
+    "\"He is god. And so is she.\"",
+    "\"You're not fighting a war. You're watching one.\"",
+    "\"There are things below this world... Ancient things.\"",
+    "\"One bomb... and we made something that could never die.\"",
+    "\"He rose from the deep to reclaim a world we stole from him.\"",
+    "\"We are guests in the natural order.\"",
+    "\"Whatever God there is was asleep.\"",
+    "\"Godzilla is keeping a kind of order that we humans never could.\"",
 };
 static constexpr int kQuoteCount = 15;
 
@@ -162,26 +162,19 @@ public:
         int w  = box_.x_max - box_.x_min + 1;
         int h  = box_.y_max - box_.y_min + 1;
 
-        // ── Discworld rune set for digital rain background ────────────────────
+        // ── Kaiju/nuclear rune set for digital rain background ────────────────
         static constexpr const char* kRunes[] = {
-            "\xe2\x80\xa0",  // †
-            "\xce\xa8",      // Ψ
-            "\xce\xa9",      // Ω
-            "\xce\x94",      // Δ
-            "\xce\x98",      // Θ
-            "\xce\xa6",      // Φ
-            "\xce\x9e",      // Ξ
-            "\xc2\xa7",      // §
-            "\xc2\xb6",      // ¶
-            "\xe2\x88\x9e",  // ∞
-            "\xe2\x89\x88",  // ≈
+            "\xe2\x98\xa2",  // ☢ radiation
+            "\xe2\x9a\x9b",  // ⚛ atom
+            "\xe2\x9a\xa1",  // ⚡ lightning
             "\xe2\x96\x93",  // ▓
             "\xe2\x96\x91",  // ░
             "\xe2\x94\x82",  // │
             "\xe2\x94\xbc",  // ┼
+            "!", "X", "*", "#", "^", "~",
             ":", "|", "+", "/", "=", "\\", "0", "1",
         };
-        static constexpr int kRuneCount = 23;
+        static constexpr int kRuneCount = 21;
 
         // UTF-8 encoder (reused throughout render)
         auto encode_utf8 = [](char32_t ch) -> std::string {
@@ -384,7 +377,7 @@ public:
                 if (sc < 0 || sc >= w || sr < 0 || sr >= h || ch == ' ') return;
                 ftxui::Pixel& px = screen.PixelAt(ox + sc, oy + sr);
                 px.character        = std::string(1, ch);
-                px.foreground_color = ftxui::Color::RGB(210, 160, 50);
+                px.foreground_color = ftxui::Color::RGB(0, 220, 60);  // nuclear green
                 px.bold             = true;
             };
             for (int i = 0; i < sw; ++i) {
@@ -722,7 +715,7 @@ ftxui::Element TuiApp::RenderFrame(int total_cols, int total_rows) {
     } else if (farewell_showing_) {
         content = vbox({
             filler(),
-            text("  DEATH: AND SO IT ENDS. I TRUST YOU USED THE TIME WISELY.") | color(theme_.death) | bold,
+            text("  GODZILLA: [RETURNS TO THE DEEP. FOR NOW.]") | color(theme_.death) | bold,
             filler(),
         });
     } else {
@@ -732,7 +725,7 @@ ftxui::Element TuiApp::RenderFrame(int total_cols, int total_rows) {
                       | size(HEIGHT, EQUAL, inner_rows);
 
     // Top border title line (Unicode box-drawing characters)
-    std::string title_str = "\u255e TERRY \u2561";  // ╞ TERRY ╡
+    std::string title_str = "\u255e GODZILLA \u2561";  // ╞ GODZILLA ╡
     int pad = std::max(0, (inner_cols - static_cast<int>(title_str.size())) / 2);
     std::string title_padded(static_cast<size_t>(pad), ' ');
     title_padded += title_str;
@@ -781,7 +774,7 @@ ftxui::Element TuiApp::RenderFrame(int total_cols, int total_rows) {
         }),
         hbox({
             text("\u2551") | color(bc),                                              // ║
-            text(quote_line) | color(ftxui::Color::RGB(140, 90, 200)),             // quote
+            text(quote_line) | color(ftxui::Color::RGB(0, 160, 255)),              // quote
             text("\u2551") | color(bc),                                              // ║
         }),
         hbox({
